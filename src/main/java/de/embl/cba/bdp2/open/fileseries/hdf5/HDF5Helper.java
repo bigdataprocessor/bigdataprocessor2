@@ -51,7 +51,7 @@ public class HDF5Helper
             FileInfos fileInfos,
             String filePath )
     {
-        IHDF5Reader reader = HDF5Factory.openForReading( filePath );
+        IHDF5Reader reader = getHDF5Reader( filePath );
 
         StringBuilder hdf5DataSetSB = new StringBuilder();
         if ( fileInfos.h5DataSetName != null && !fileInfos.h5DataSetName.isEmpty()
@@ -104,6 +104,24 @@ public class HDF5Helper
             Logger.warn( "Failed to read the voxel size in HDF5 dataset." );
             fileInfos.voxelSize = new double[]{ 1, 1, 1 };
             fileInfos.voxelUnit = "pixel";
+        }
+
+        reader.close();
+    }
+
+    private static IHDF5Reader getHDF5Reader( String filePath )
+    {
+        if ( ! new java.io.File( filePath ).exists() ) {
+            throw new RuntimeException("HDF5 file does not exist: " + filePath );
+        }
+
+        try
+        {
+            return HDF5Factory.openForReading( filePath );
+        }
+        catch ( Exception e )
+        {
+            throw new RuntimeException("Error opening HDF5 file: " + filePath, e);
         }
     }
 

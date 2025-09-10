@@ -34,7 +34,6 @@ import ch.systemsx.cisd.hdf5.HDF5Factory;
 import ch.systemsx.cisd.hdf5.IHDF5Reader;
 import de.embl.cba.bdp2.log.Logger;
 import hdf.hdf5lib.exceptions.HDF5JavaException;
-import io.jhdf.dataset.DatasetReader;
 import net.imglib2.Interval;
 
 
@@ -51,7 +50,6 @@ public class HDF5Int8CellLoader
 	private static long[] longMins;
 	private static int[] memoryOffset;
 	private static MDByteArray mdByteArray;
-
 
 	public static void load(
 			Interval interval,
