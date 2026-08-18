@@ -193,7 +193,7 @@
 		<dependency>
 			<groupId>io.jhdf</groupId>
 			<artifactId>jhdf</artifactId>
-			<version>0.9.4</version>
+			<version>0.13.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
