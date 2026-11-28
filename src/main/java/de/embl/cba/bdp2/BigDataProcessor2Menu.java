@@ -66,6 +66,7 @@ public class BigDataProcessor2Menu extends JMenu
     public static final String SAVE_AS_TIFF_VOLUMES_MENU_ITEM = "Save as TIFF Volumes...";
     public static final String SAVE_AS_TIFF_PLANES_MENU_ITEM = "Save as TIFF Planes...";
     public static final String SAVE_AS_BDV_XML_HDF5_MENU_ITEM = "Save as BigDataViewer XML/HDF5...";
+    public static final String SAVE_AS_OME_ZARR_MENU_ITEM = "Save as OME-Zarr...";
 
     public static final String CREATE_TRACK = "Create Track...";
 
@@ -125,6 +126,7 @@ public class BigDataProcessor2Menu extends JMenu
         addMenuItem( saveMenu, SAVE_AS_TIFF_VOLUMES_MENU_ITEM );
         addMenuItem( saveMenu, SAVE_AS_TIFF_PLANES_MENU_ITEM );
         addMenuItem( saveMenu, SAVE_AS_BDV_XML_HDF5_MENU_ITEM );
+        addMenuItem( saveMenu, SAVE_AS_OME_ZARR_MENU_ITEM );
 
 
         menus.add( miscMenu );

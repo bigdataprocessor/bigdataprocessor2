@@ -159,6 +159,14 @@ public class BigDataProcessor2MenuActions implements ActionListener {
                 saveDialog.setVisible(true);
             });
         }
+        else if (e.getActionCommand().equalsIgnoreCase( BigDataProcessor2Menu.SAVE_AS_OME_ZARR_MENU_ITEM ))
+        {
+            BigDataProcessor2.threadPool.submit(() -> {
+                if (! isImageSelected( viewer ) ) return;
+                SaveAdvancedDialog saveDialog = new SaveAdvancedDialog( viewer, SaveFileType.OMEZarr );
+                saveDialog.setVisible(true);
+            });
+        }
         else if (e.getActionCommand().equalsIgnoreCase( SetVoxelSizeCommand.COMMAND_NAME ))
         {
             BigDataProcessor2.threadPool.submit(() -> {

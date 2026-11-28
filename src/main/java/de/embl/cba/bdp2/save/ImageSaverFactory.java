@@ -31,6 +31,7 @@ package de.embl.cba.bdp2.save;
 import de.embl.cba.bdp2.image.Image;
 import de.embl.cba.bdp2.save.bdvhdf5.BigDataViewerXMLHDF5Saver;
 import de.embl.cba.bdp2.save.imaris.ImarisImageSaver;
+import de.embl.cba.bdp2.save.omezarr.OMEZarrImageSaver;
 import de.embl.cba.bdp2.save.tiff.TIFFPlanesSaver;
 import de.embl.cba.bdp2.save.tiff.TIFFFramesSaver;
 import de.embl.cba.bdp2.utils.DimensionOrder;
@@ -81,6 +82,8 @@ public class ImageSaverFactory < R extends RealType< R > & NativeType< R > >
                 return new ImarisImageSaver( imageForSaving, settings, executorService );
             case BigDataViewerXMLHDF5:
                 return new BigDataViewerXMLHDF5Saver<>( imageForSaving, settings );
+            case OMEZarr:
+                return new OMEZarrImageSaver<>( imageForSaving, settings, executorService );
             default:
                 throw new UnsupportedOperationException( settings.fileType.toString() );
         }

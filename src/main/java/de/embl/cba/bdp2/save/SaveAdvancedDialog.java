@@ -129,7 +129,8 @@ public class SaveAdvancedDialog< R extends RealType< R > & NativeType< R > > ext
 
         cbSaveVolume.setSelected(true);
 
-        if ( ! saveFileType.equals( SaveFileType.BigDataViewerXMLHDF5 ) )
+        if ( ! saveFileType.equals( SaveFileType.BigDataViewerXMLHDF5 ) &&
+             ! saveFileType.equals( SaveFileType.OMEZarr ) )
         {
             cbSaveProjection.setSelected(true);
 
@@ -307,6 +308,8 @@ public class SaveAdvancedDialog< R extends RealType< R > & NativeType< R > > ext
         savingSettings.volumesFilePathStump = SavingSettings.createFilePathStump( this.inputImage, "volumes", tfDirectory.getText() );
         savingSettings.projectionsFilePathStump = SavingSettings.createFilePathStump( this.inputImage, "projections", tfDirectory.getText() );
         savingSettings.saveProjections = cbSaveProjection.isSelected();
+        if ( saveFileType.equals( SaveFileType.BigDataViewerXMLHDF5 ) || saveFileType.equals( SaveFileType.OMEZarr ) )
+            savingSettings.saveProjections = false;
         savingSettings.projectionMode = (String) comboProjection.getSelectedItem();
         savingSettings.numIOThreads = Integer.parseInt( tfNumIOThreads.getText() );
         savingSettings.numProcessingThreads = Integer.parseInt( tfNumProcessingThreads.getText() );
@@ -388,4 +391,3 @@ public class SaveAdvancedDialog< R extends RealType< R > & NativeType< R > > ext
         return "savingSettings."+ parameter + " = " + stringValue + ";";
     }
 }
-

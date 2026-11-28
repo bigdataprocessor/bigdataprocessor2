@@ -97,7 +97,8 @@ public class SaveAdvancedCommand< R extends RealType< R > & NativeType< R > > im
                     "TIFFPlanes",
                     "TIFFVolumes",
                     "ImarisVolumes",
-                    "BigDataViewerXMLHDF5"
+                    "BigDataViewerXMLHDF5",
+                    "OMEZarr"
             })
     String fileType;
     public static String SAVE_FILE_TYPE_PARAMETER = "fileType";

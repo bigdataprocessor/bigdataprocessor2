@@ -4,7 +4,7 @@
 	<parent>
 		<groupId>org.scijava</groupId>
 		<artifactId>pom-scijava</artifactId>
-		<version>40.0.0</version>
+		<version>45.1.0</version>
 	</parent>
 
 	<!-- ../scijava-scripts/release-version.sh - -skip-version-check -->
@@ -84,6 +84,8 @@
 
 		<!-- BIOP -->
 		<bigdataviewer-image-loaders.version>0.10.0</bigdataviewer-image-loaders.version>
+		<bigdataviewer-vistools.version>1.0.0-beta-36</bigdataviewer-vistools.version>
+		<n5-zarr.version>2.0.2</n5-zarr.version>
 
 		<!-- EMBL CBA -->
 		<imaris-writer.version>1.0.6</imaris-writer.version>
@@ -127,6 +129,7 @@
 		<dependency>
 			<groupId>sc.fiji</groupId>
 			<artifactId>bigdataviewer-vistools</artifactId>
+			<version>${bigdataviewer-vistools.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>sc.fiji</groupId>
@@ -175,6 +178,11 @@
 			<groupId>de.embl.cba</groupId>
 			<artifactId>imagej-cluster</artifactId>
 			<version>${imagej-cluster.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.janelia.saalfeldlab</groupId>
+			<artifactId>n5-zarr</artifactId>
+			<version>${n5-zarr.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>

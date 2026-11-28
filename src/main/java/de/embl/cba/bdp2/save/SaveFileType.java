@@ -33,7 +33,8 @@ public enum SaveFileType
 	TIFFPlanes,
 	TIFFVolumes,
 	ImarisVolumes,
-	BigDataViewerXMLHDF5;
+	BigDataViewerXMLHDF5,
+	OMEZarr;
 
 	public static boolean supportsMultiThreadedWriting( SaveFileType saveFileType )
 	{
@@ -47,6 +48,8 @@ public enum SaveFileType
 				return false;
 			case BigDataViewerXMLHDF5:
 				return false;
+			case OMEZarr:
+				return true;
 			default:
 				return false;
 		}
