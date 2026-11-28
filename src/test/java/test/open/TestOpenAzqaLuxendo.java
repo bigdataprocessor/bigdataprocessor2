@@ -30,6 +30,7 @@ package test.open;
 
 import de.embl.cba.bdp2.BigDataProcessor2;
 import de.embl.cba.bdp2.image.Image;
+import de.embl.cba.bdp2.log.Logger;
 import test.Utils;
 
 import static de.embl.cba.bdp2.open.NamingSchemes.LUXENDO;
@@ -43,6 +44,7 @@ public class TestOpenAzqaLuxendo
     public static void main( String[] args)
     {
         Utils.prepareInteractiveMode();
+        Logger.setLevel( Logger.Level.Benchmark );
         new TestOpenAzqaLuxendo().run();
         BigDataProcessor2.showImage( image, true );
     }

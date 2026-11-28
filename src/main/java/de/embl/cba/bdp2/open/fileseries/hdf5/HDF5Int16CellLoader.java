@@ -58,6 +58,7 @@ public class HDF5Int16CellLoader
 		try ( HdfFile hdfFile = new HdfFile( Paths.get(filePath) ) )
 		{
 			Dataset dataset = hdfFile.getDatasetByPath(h5DataSet);
+
 			int[] blockDimensions;
 			long[] blockOffset;
 
@@ -87,6 +88,8 @@ public class HDF5Int16CellLoader
 				};
 			}
 
+			// We should be able to remove the flattening, once this is merged:
+			// https://github.com/jamesmudd/jhdf/issues/726
 			Object data = dataset.getData(blockOffset, blockDimensions);
 			int[] flatten = HDF5Int8CellLoader.flatten( data );
 			short[] shorts = intArrayToShortArray( flatten );

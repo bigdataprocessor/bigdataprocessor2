@@ -89,7 +89,7 @@ public class HDF5Int8CellLoader
 				};
 			}
 
-			Object data = dataset.getData(blockOffset, blockDimensions);
+			Object data = dataset.getData( blockOffset, blockDimensions );
 			int[] flatten = flatten( data );
 			byte[] bytes = intArrayToByteArray( flatten );
 			System.arraycopy(bytes, 0, array, 0, array.length);
