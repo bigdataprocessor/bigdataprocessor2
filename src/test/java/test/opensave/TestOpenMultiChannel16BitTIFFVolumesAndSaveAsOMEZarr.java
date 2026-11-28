@@ -94,6 +94,7 @@ public class TestOpenMultiChannel16BitTIFFVolumesAndSaveAsOMEZarr
 
         final String datasetMetadata = Files.readString( datasetPath.resolve( "zarr.json" ) );
         assertTrue( datasetMetadata.contains( "\"sharding_indexed\"" ), "OME-Zarr dataset should be sharded." );
+        assertTrue( datasetMetadata.contains( "\"dimension_names\":[\"x\",\"y\",\"z\",\"c\",\"t\"]" ), "Dataset axis order should be x,y,z,c,t." );
 
         try ( Stream< Path > paths = Files.walk( datasetPath ) )
         {

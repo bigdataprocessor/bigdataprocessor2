@@ -119,25 +119,25 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
         final long zSize = imageDimensions[ Z ];
         final long ySize = imageDimensions[ Y ];
         final long xSize = imageDimensions[ X ];
-        final long[] datasetDimensions = new long[]{ xSize, ySize, zSize, cSize, tCount };
+        final long[] datasetDimensions = new long[]{ tCount, cSize, zSize, ySize, xSize };
         final DataType dataType = getDataType( image.getType() );
         final Compression compression = getCompression( savingSettings.compression );
         final int bytesPerElement = getBytesPerElement( dataType );
         final int[] chunkSizeZYX = getChunkSizeZYX( zSize, ySize, xSize, bytesPerElement );
         final int[] shardSizeZYX = getShardSizeZYX( zSize, ySize, xSize, chunkSizeZYX, bytesPerElement );
-        final int[] innerChunkXYZCT = new int[]{ chunkSizeZYX[ 2 ], chunkSizeZYX[ 1 ], chunkSizeZYX[ 0 ], 1, 1 };
-        final int[] shardXYZCT = new int[]{ shardSizeZYX[ 2 ], shardSizeZYX[ 1 ], shardSizeZYX[ 0 ], 1, 1 };
-        final String[] dimensionNames = new String[]{ "x", "y", "z", "c", "t" };
+        final int[] innerChunkTCZYX = new int[]{ 1, 1, chunkSizeZYX[ 0 ], chunkSizeZYX[ 1 ], chunkSizeZYX[ 2 ] };
+        final int[] shardTCZYX = new int[]{ 1, 1, shardSizeZYX[ 0 ], shardSizeZYX[ 1 ], shardSizeZYX[ 2 ] };
+        final String[] dimensionNames = new String[]{ "t", "c", "z", "y", "x" };
 
         Logger.info( "Saving OME-Zarr v0.5 (Zarr v3) to: " + outputPath );
-        Logger.info( "OME-Zarr chunk size XYZCT: " + java.util.Arrays.toString( innerChunkXYZCT ) );
-        Logger.info( "OME-Zarr shard size XYZCT: " + java.util.Arrays.toString( shardXYZCT ) );
+        Logger.info( "OME-Zarr chunk size (internal TCZYX): " + java.util.Arrays.toString( innerChunkTCZYX ) );
+        Logger.info( "OME-Zarr shard size (internal TCZYX): " + java.util.Arrays.toString( shardTCZYX ) );
 
         final ZarrV3KeyValueWriter setupWriter = createWriter( outputPath );
         final ZarrV3DatasetAttributes datasetAttributes = ZarrV3DatasetAttributes.builder( datasetDimensions, dataType )
                 .dimensionNames( dimensionNames )
-                .blockSize( shardXYZCT )
-                .chunkSize( innerChunkXYZCT )
+                .blockSize( shardTCZYX )
+                .chunkSize( innerChunkTCZYX )
                 .compression( compression )
                 .build();
 
@@ -151,7 +151,7 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
         {
             final int timepoint = tStart + tLocal;
             final int tLocalFinal = tLocal;
-            futures.add( executorService.submit( () -> saveTimepoint( outputPath, dataType, innerChunkXYZCT, timepoint, tLocalFinal ) ) );
+            futures.add( executorService.submit( () -> saveTimepoint( outputPath, dataType, innerChunkTCZYX, timepoint, tLocalFinal ) ) );
         }
 
         final Thread progressThread = new Thread(
@@ -173,7 +173,7 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
     private void saveTimepoint(
             final String outputPath,
             final DataType dataType,
-            final int[] innerChunkXYZCT,
+            final int[] innerChunkTCZYX,
             final int timepoint,
             final int tLocal )
     {
@@ -183,9 +183,9 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
         final ZarrV3KeyValueWriter writer = createWriter( outputPath );
         final DatasetAttributes attributes = writer.getDatasetAttributes( SCALE_PATH );
         final long cSize = image.getDimensionsXYZCT()[ C ];
-        final int chunkX = innerChunkXYZCT[ 0 ];
-        final int chunkY = innerChunkXYZCT[ 1 ];
-        final int chunkZ = innerChunkXYZCT[ 2 ];
+        final int chunkZ = innerChunkTCZYX[ 2 ];
+        final int chunkY = innerChunkTCZYX[ 3 ];
+        final int chunkX = innerChunkTCZYX[ 4 ];
 
         for ( int c = 0; c < cSize; c++ )
         {
@@ -223,8 +223,8 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
 
                         final int xStart = gx * chunkX;
                         final int xLength = ( int ) Math.min( chunkX, xSize - xStart );
-                        final int[] actualBlockSize = new int[]{ chunkX, chunkY, chunkZ, 1, 1 };
-                        final long[] blockGridPosition = new long[]{ gx, gy, gz, c, tLocal };
+                        final int[] actualBlockSize = new int[]{ 1, 1, chunkZ, chunkY, chunkX };
+                        final long[] blockGridPosition = new long[]{ tLocal, c, gz, gy, gx };
                         final DataBlock< ? > dataBlock = createDataBlock(
                                 volume,
                                 dataType,
@@ -335,9 +335,9 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
             final int validZLength )
     {
         int i = 0;
-        for ( int z = 0; z < zLength; z++ )
+        for ( int x = 0; x < xLength; x++ )
             for ( int y = 0; y < yLength; y++ )
-                for ( int x = 0; x < xLength; x++ )
+                for ( int z = 0; z < zLength; z++ )
                 {
                     if ( x < validXLength && y < validYLength && z < validZLength )
                     {
@@ -367,9 +367,9 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
             final int validZLength )
     {
         int i = 0;
-        for ( int z = 0; z < zLength; z++ )
+        for ( int x = 0; x < xLength; x++ )
             for ( int y = 0; y < yLength; y++ )
-                for ( int x = 0; x < xLength; x++ )
+                for ( int z = 0; z < zLength; z++ )
                 {
                     if ( x < validXLength && y < validYLength && z < validZLength )
                     {
@@ -399,9 +399,9 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
             final int validZLength )
     {
         int i = 0;
-        for ( int z = 0; z < zLength; z++ )
+        for ( int x = 0; x < xLength; x++ )
             for ( int y = 0; y < yLength; y++ )
-                for ( int x = 0; x < xLength; x++ )
+                for ( int z = 0; z < zLength; z++ )
                 {
                     if ( x < validXLength && y < validYLength && z < validZLength )
                     {
@@ -431,9 +431,9 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
             final int validZLength )
     {
         int i = 0;
-        for ( int z = 0; z < zLength; z++ )
+        for ( int x = 0; x < xLength; x++ )
             for ( int y = 0; y < yLength; y++ )
-                for ( int x = 0; x < xLength; x++ )
+                for ( int z = 0; z < zLength; z++ )
                 {
                     if ( x < validXLength && y < validYLength && z < validZLength )
                     {
@@ -463,9 +463,9 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
             final int validZLength )
     {
         int i = 0;
-        for ( int z = 0; z < zLength; z++ )
+        for ( int x = 0; x < xLength; x++ )
             for ( int y = 0; y < yLength; y++ )
-                for ( int x = 0; x < xLength; x++ )
+                for ( int z = 0; z < zLength; z++ )
                 {
                     if ( x < validXLength && y < validYLength && z < validZLength )
                     {
@@ -495,9 +495,9 @@ public class OMEZarrImageSaver< R extends RealType< R > & NativeType< R > > exte
             final int validZLength )
     {
         int i = 0;
-        for ( int z = 0; z < zLength; z++ )
+        for ( int x = 0; x < xLength; x++ )
             for ( int y = 0; y < yLength; y++ )
-                for ( int x = 0; x < xLength; x++ )
+                for ( int z = 0; z < zLength; z++ )
                 {
                     if ( x < validXLength && y < validYLength && z < validZLength )
                     {
