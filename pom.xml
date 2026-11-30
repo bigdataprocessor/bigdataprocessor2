@@ -83,7 +83,7 @@
 		<license.copyrightOwners>EMBL</license.copyrightOwners>
 
 		<!-- BIOP -->
-		<bigdataviewer-image-loaders.version>0.10.0</bigdataviewer-image-loaders.version>
+		<bigdataviewer-image-loaders.version>0.23.4</bigdataviewer-image-loaders.version>
 		<bigdataviewer-vistools.version>1.0.0-beta-36</bigdataviewer-vistools.version>
 		<n5-zarr.version>2.0.2</n5-zarr.version>
 
@@ -116,6 +116,16 @@
 			<groupId>ch.epfl.biop</groupId>
 			<artifactId>bigdataviewer-image-loaders</artifactId>
 			<version>${bigdataviewer-image-loaders.version}</version>
+			<!-- NB: bigdataviewer-image-loaders also brings in bigdataviewer-spimdata-extras,
+			     which is required at runtime and must be shipped (up to date) on the update site.
+			     The Zeiss quick-start CZI reader is optional: image-loaders only touches it when
+			     that reader is installed, so we do not ship it. -->
+			<exclusions>
+				<exclusion>
+					<groupId>ch.epfl.biop</groupId>
+					<artifactId>quick-start-czi-reader</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 		<dependency>
 			<groupId>org.itc</groupId>
